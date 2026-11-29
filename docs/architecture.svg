@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text x="32" y="40" font-size="22" font-weight="700" fill="#17231b">AgroBridge system architecture</text>
+  <text x="32" y="64" font-size="14" fill="#5b6a5f">To be built 11–20 Dec 2026. In Round 1 only the frontend mockup exists, with sample data.</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6a5f"/>
+    </marker>
+  </defs>
+
+  <!-- users -->
+  <g>
+    <rect x="32" y="100" width="200" height="74" rx="12" fill="#e2eee3" stroke="#2d6a3d"/>
+    <text x="48" y="128" font-size="15" font-weight="700" fill="#1f4d2b">Farmer and agent app</text>
+    <text x="48" y="150" font-size="13" fill="#17231b">Bangla, mobile web</text>
+    <text x="48" y="166" font-size="12" fill="#5b6a5f">photo, listing, alerts</text>
+
+    <rect x="32" y="196" width="200" height="74" rx="12" fill="#fbe5df" stroke="#d1442e"/>
+    <text x="48" y="224" font-size="15" font-weight="700" fill="#8f2a19">Buyer web app</text>
+    <text x="48" y="246" font-size="13" fill="#17231b">English</text>
+    <text x="48" y="262" font-size="12" fill="#5b6a5f">graded lots, orders</text>
+  </g>
+
+  <!-- frontend -->
+  <rect x="290" y="136" width="190" height="96" rx="12" fill="#f8faf6" stroke="#17231b"/>
+  <text x="306" y="166" font-size="15" font-weight="700" fill="#17231b">React frontend</text>
+  <text x="306" y="188" font-size="13" fill="#17231b">grown from this mockup</text>
+  <text x="306" y="208" font-size="12" fill="#5b6a5f">hosted on Vercel</text>
+
+  <!-- api -->
+  <rect x="540" y="136" width="200" height="96" rx="12" fill="#f8faf6" stroke="#17231b"/>
+  <text x="556" y="166" font-size="15" font-weight="700" fill="#17231b">Node.js + Express API</text>
+  <text x="556" y="188" font-size="13" fill="#17231b">auth · listings · orders</text>
+  <text x="556" y="208" font-size="12" fill="#5b6a5f">hosted on Render</text>
+
+  <!-- data stores -->
+  <rect x="790" y="100" width="140" height="66" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
+  <text x="806" y="128" font-size="14" font-weight="700" fill="#17231b">MongoDB Atlas</text>
+  <text x="806" y="148" font-size="12" fill="#5b6a5f">lots, orders</text>
+
+  <rect x="790" y="186" width="140" height="66" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
+  <text x="806" y="214" font-size="14" font-weight="700" fill="#17231b">Cloudinary</text>
+  <text x="806" y="234" font-size="12" fill="#5b6a5f">crop photos</text>
+
+  <!-- AI service -->
+  <rect x="290" y="300" width="450" height="176" rx="14" fill="#fdf2d3" stroke="#b97c0c"/>
+  <text x="310" y="330" font-size="16" font-weight="700" fill="#5e4306">Python FastAPI AI service</text>
+  <text x="310" y="360" font-size="14" font-weight="700" fill="#17231b">/grade</text>
+  <text x="380" y="360" font-size="13" fill="#17231b">MobileNetV2 fine-tuned on local tomato photos</text>
+  <text x="380" y="378" font-size="13" fill="#17231b">grade A/B/C + marks, cracks, softness, ripeness</text>
+  <text x="310" y="410" font-size="14" font-weight="700" fill="#17231b">/price</text>
+  <text x="380" y="410" font-size="13" fill="#17231b">7-day fair-price forecast, DAM price history</text>
+  <text x="310" y="442" font-size="14" font-weight="700" fill="#17231b">/weather</text>
+  <text x="380" y="442" font-size="13" fill="#17231b">Open-Meteo forecast + disease-risk rules</text>
+
+  <!-- outside services -->
+  <rect x="790" y="300" width="140" height="66" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
+  <text x="806" y="328" font-size="14" font-weight="700" fill="#17231b">SMS gateway</text>
+  <text x="806" y="348" font-size="12" fill="#5b6a5f">alerts to farmers</text>
+
+  <rect x="790" y="386" width="140" height="66" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
+  <text x="806" y="414" font-size="14" font-weight="700" fill="#17231b">bKash</text>
+  <text x="806" y="432" font-size="12" fill="#5b6a5f">farmer payouts</text><text x="806" y="446" font-size="12" fill="#5b6a5f">manual in pilot</text>
+
+  <!-- arrows -->
+  <path d="M232 137 L288 170" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M232 233 L288 200" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M480 184 L538 184" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M740 160 L788 136" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M740 208 L788 218" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M640 232 L640 298" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <path d="M740 232 Q770 290 788 330" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M740 226 Q780 330 788 418" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <text x="32" y="522" font-size="13" fill="#5b6a5f">Flow: photo → /grade → listing with grade A/B/C → /price adds a fair-price range → buyers order by grade → agent weighs → farmer paid by bKash.</text>
+</svg>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgroBridge</title>
+  <meta name="description" content="AgroBridge: AI crop grading and fair-price marketplace for smallholder tomato farmers in Bangladesh. Round 1 static prototype.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="proto-banner" role="note">
+    Round 1 prototype · static mockup with sample data · no live AI or backend yet
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="AgroBridge home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M4 30 Q20 6 36 30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="4" y1="30" x2="36" y2="30" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="13" y1="30" x2="13" y2="19" stroke="currentColor" stroke-width="2.4"/>
+          <line x1="20" y1="30" x2="20" y2="16" stroke="currentColor" stroke-width="2.4"/>
+          <line x1="27" y1="30" x2="27" y2="19" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="20" cy="9" r="4.2" fill="var(--tomato)"/>
+        </svg>
+        <span>AgroBridge</span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="#/farmer" data-nav="farmer">কৃষক <small>Farmer</small></a>
+        <a href="#/agent" data-nav="agent">এজেন্ট <small>Agent</small></a>
+        <a href="#/buyer" data-nav="buyer">Buyer</a>
+        <a href="#/impact" data-nav="impact">Impact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>AgroBridge · Aethermind 2026 · Agriculture track · SDG 2.3</span>
+      <span>All names, prices and orders on this site are sample data for the prototype.</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
