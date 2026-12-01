@@ -255,7 +255,7 @@ Then visit http://localhost:5173.
 | Name | University | Role |
 |---|---|---|
 | Arina Afrin Arni | Ahsanullah University of Science and Technology | Team leader |
-| Tanzim Hasan | Ahsanullah University of Science and Technology | Team member |
+| Tanjim Hasan | Ahsanullah University of Science and Technology | Team member |
 | Abdur Rahman Aiman | Ahsanullah University of Science and Technology | Team member |
 
 ## License
