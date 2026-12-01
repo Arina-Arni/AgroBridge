@@ -1,7 +1,7 @@
 # AgroBridge
 
 **Sell before the price crashes.** Glut warnings, pre-harvest booking, AI grading and pooling for Bangladesh's smallholder farmers, starting with tomatoes in Chandpur.
-Aethermind 2026 National Innovation Challenge · Agriculture track · SDG target 2.3
+Aethermind 2026 National Innovation Challenge · Agriculture track · SDG target 2.3 · **Team NoName**, Ahsanullah University of Science and Technology
 
 > **Round 1 status.** This repository holds only the static frontend mockup and documentation. Every name, price, grade and order in the mockup is sample data. There is no backend, database, API integration or AI model code here before 11 December 2026, 12:00 PM, as the competition rules require.
 
@@ -250,12 +250,13 @@ python -m http.server 5173 --directory frontend
 
 Then visit http://localhost:5173.
 
-## Team
+## Team NoName
 
 | Name | University | Role |
 |---|---|---|
-| _your name_ | Ahsanullah University of Science and Technology | Team leader |
-| _teammate_ | _university_ | _role_ |
+| Arina Afrin Arni | Ahsanullah University of Science and Technology | Team leader |
+| Tanzim Hasan | Ahsanullah University of Science and Technology | Team member |
+| Abdur Rahman Aiman | Ahsanullah University of Science and Technology | Team member |
 
 ## License
 
