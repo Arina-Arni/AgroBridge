@@ -14,12 +14,12 @@
     <rect x="32" y="100" width="200" height="74" rx="12" fill="#e2eee3" stroke="#2d6a3d"/>
     <text x="48" y="128" font-size="15" font-weight="700" fill="#1f4d2b">Farmer and agent app</text>
     <text x="48" y="150" font-size="13" fill="#17231b">Bangla, mobile web</text>
-    <text x="48" y="166" font-size="12" fill="#5b6a5f">photo, listing, alerts</text>
+    <text x="48" y="166" font-size="12" fill="#5b6a5f">plantings, photos, bookings</text>
 
     <rect x="32" y="196" width="200" height="74" rx="12" fill="#fbe5df" stroke="#d1442e"/>
     <text x="48" y="224" font-size="15" font-weight="700" fill="#8f2a19">Buyer web app</text>
     <text x="48" y="246" font-size="13" fill="#17231b">English</text>
-    <text x="48" y="262" font-size="12" fill="#5b6a5f">graded lots, orders</text>
+    <text x="48" y="262" font-size="12" fill="#5b6a5f">bookings, lots, orders</text>
   </g>
 
   <!-- frontend -->
@@ -31,33 +31,36 @@
   <!-- api -->
   <rect x="540" y="136" width="200" height="96" rx="12" fill="#f8faf6" stroke="#17231b"/>
   <text x="556" y="166" font-size="15" font-weight="700" fill="#17231b">Node.js + Express API</text>
-  <text x="556" y="188" font-size="13" fill="#17231b">auth · listings · orders</text>
-  <text x="556" y="208" font-size="12" fill="#5b6a5f">hosted on Render</text>
+  <text x="556" y="188" font-size="13" fill="#17231b">auth · bookings · pooling</text>
+  <text x="556" y="208" font-size="12" fill="#5b6a5f">orders · payment split · Render</text>
 
   <!-- data stores -->
-  <rect x="790" y="100" width="140" height="66" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
-  <text x="806" y="128" font-size="14" font-weight="700" fill="#17231b">MongoDB Atlas</text>
-  <text x="806" y="148" font-size="12" fill="#5b6a5f">lots, orders</text>
+  <rect x="790" y="96" width="140" height="80" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
+  <text x="806" y="122" font-size="14" font-weight="700" fill="#17231b">PostgreSQL</text>
+  <text x="806" y="142" font-size="12" fill="#5b6a5f">Supabase / Neon</text>
+  <text x="806" y="160" font-size="12" fill="#5b6a5f">lots · bookings</text>
 
-  <rect x="790" y="186" width="140" height="66" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
-  <text x="806" y="214" font-size="14" font-weight="700" fill="#17231b">Cloudinary</text>
-  <text x="806" y="234" font-size="12" fill="#5b6a5f">crop photos</text>
+  <rect x="790" y="192" width="140" height="62" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
+  <text x="806" y="218" font-size="14" font-weight="700" fill="#17231b">Cloudinary</text>
+  <text x="806" y="238" font-size="12" fill="#5b6a5f">crop photos</text>
 
   <!-- AI service -->
-  <rect x="290" y="300" width="450" height="176" rx="14" fill="#fdf2d3" stroke="#b97c0c"/>
-  <text x="310" y="330" font-size="16" font-weight="700" fill="#5e4306">Python FastAPI AI service</text>
-  <text x="310" y="360" font-size="14" font-weight="700" fill="#17231b">/grade</text>
-  <text x="380" y="360" font-size="13" fill="#17231b">MobileNetV2 fine-tuned on local tomato photos</text>
-  <text x="380" y="378" font-size="13" fill="#17231b">grade A/B/C + marks, cracks, softness, ripeness</text>
-  <text x="310" y="410" font-size="14" font-weight="700" fill="#17231b">/price</text>
-  <text x="380" y="410" font-size="13" fill="#17231b">7-day fair-price forecast, DAM price history</text>
-  <text x="310" y="442" font-size="14" font-weight="700" fill="#17231b">/weather</text>
-  <text x="380" y="442" font-size="13" fill="#17231b">Open-Meteo forecast + disease-risk rules</text>
+  <rect x="290" y="290" width="450" height="200" rx="14" fill="#fdf2d3" stroke="#b97c0c"/>
+  <text x="310" y="318" font-size="16" font-weight="700" fill="#5e4306">Python FastAPI AI service</text>
+  <text x="310" y="346" font-size="14" font-weight="700" fill="#17231b">/grade</text>
+  <text x="380" y="346" font-size="13" fill="#17231b">MobileNetV2: grade A/B/C, defects, ripeness</text>
+  <text x="380" y="364" font-size="13" fill="#17231b">Freshness Clock: days left, from ripeness</text>
+  <text x="380" y="380" font-size="13" fill="#17231b">and the temperature and humidity forecast</text>
+  <text x="310" y="412" font-size="14" font-weight="700" fill="#17231b">/radar</text>
+  <text x="380" y="412" font-size="13" fill="#17231b">Glut Radar: weekly harvest and price, 1–4 weeks</text>
+  <text x="380" y="430" font-size="13" fill="#17231b">gradient boosting on DAM prices, weather, plantings</text>
+  <text x="310" y="462" font-size="14" font-weight="700" fill="#17231b">/weather</text>
+  <text x="380" y="462" font-size="13" fill="#17231b">Open-Meteo forecast + disease-risk rules</text>
 
   <!-- outside services -->
   <rect x="790" y="300" width="140" height="66" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
   <text x="806" y="328" font-size="14" font-weight="700" fill="#17231b">SMS gateway</text>
-  <text x="806" y="348" font-size="12" fill="#5b6a5f">alerts to farmers</text>
+  <text x="806" y="348" font-size="12" fill="#5b6a5f">glut and price alerts</text>
 
   <rect x="790" y="386" width="140" height="66" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
   <text x="806" y="414" font-size="14" font-weight="700" fill="#17231b">bKash</text>
@@ -67,11 +70,12 @@
   <path d="M232 137 L288 170" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
   <path d="M232 233 L288 200" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
   <path d="M480 184 L538 184" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
-  <path d="M740 160 L788 136" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
-  <path d="M740 208 L788 218" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
-  <path d="M640 232 L640 298" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <path d="M740 160 L788 140" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M740 208 L788 220" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M640 232 L640 288" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
   <path d="M740 232 Q770 290 788 330" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
   <path d="M740 226 Q780 330 788 418" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
 
-  <text x="32" y="522" font-size="13" fill="#5b6a5f">Flow: photo → /grade → listing with grade A/B/C → /price adds a fair-price range → buyers order by grade → agent weighs → farmer paid by bKash.</text>
+  <text x="32" y="522" font-size="13" fill="#5b6a5f">Flow: plantings → /radar warns of a glut → buyers book ahead → photo → /grade and Freshness Clock</text>
+  <text x="32" y="542" font-size="13" fill="#5b6a5f">→ lots pooled by grade → agent weighs → bKash pays each farmer for their kilos.</text>
 </svg>
