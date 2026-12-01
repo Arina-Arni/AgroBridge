@@ -7,6 +7,21 @@ Aethermind 2026 National Innovation Challenge · Agriculture track · SDG target
 
 **Live mockup:** https://agrobridge-bd.vercel.app
 
+## Try it in 2 minutes
+
+| Step | Open this | What to look at |
+|---|---|---|
+| 1 | [Farmer home](https://agrobridge-bd.vercel.app/#/farmer) | The red **Glut Radar** warning at the top |
+| 2 | [Plan ahead](https://agrobridge-bd.vercel.app/#/farmer/plan) | The district harvest chart (red weeks = glut) and **pre-harvest bookings**. Tap *বুকিং নিন* to accept one |
+| 3 | [Sell](https://agrobridge-bd.vercel.app/#/farmer/new) | Pick *টমেটো*, add any photo, tap *AI দিয়ে মান যাচাই করুন* |
+| 4 | [AI result](https://agrobridge-bd.vercel.app/#/farmer/result) | Grades A/B/C, buyer for each grade, and the **Freshness Clock** (*সতেজতার ঘড়ি*) |
+| 5 | [Agent](https://agrobridge-bd.vercel.app/#/agent) | Today's **truck pool** built from small lots |
+| 6 | [Book as a buyer](https://agrobridge-bd.vercel.app/#/buyer/book) | The buyer's Glut Radar and the booking form |
+| 7 | [Lot #3](https://agrobridge-bd.vercel.app/#/buyer/lot/3) | A **rescue price** for a lot with 1 day left, and how the pooled lot is split between farmers |
+| 8 | [Impact](https://agrobridge-bd.vercel.app/#/impact) | Pilot targets and the crop roadmap |
+
+All names, prices and results in the mockup are sample data.
+
 ---
 
 ## The problem
@@ -30,16 +45,109 @@ Why farmers lose out:
 
 It is not only tomatoes. Bangladesh grows about 17.09 million tonnes of vegetables a year (BBS, FY2024-25, via [FreshPlaza, Sep 2025](https://www.freshplaza.com/europe/article/9765587/bangladesh-vegetable-output-up-15-in-five-years)), and a Bangladesh Agricultural University study found that 23.6–43.5% of fruit and vegetables are lost after harvest, worth about Tk 3,442 crore a year across 13 crops ([Financial Express, Oct 2011](https://today.thefinancialexpress.com.bd/print/post-harvest-wastage-costs-country-tk-3442b-a-year)). Tomatoes in Chandpur are where the evidence is clearest, so that is where we start.
 
-## What AgroBridge does
+## How AgroBridge works, end to end
 
-Four tools against the harvest crash:
+The journey of one tomato harvest, from planting to payment:
 
-1. **Glut Radar (2–3 weeks before harvest).** Farmers and village agents register each planting: crop, land and expected harvest weeks. We add these up per district and week, compare them with what local markets usually absorb, and forecast the farm-gate price using Department of Agricultural Marketing (DAM) price history. Farmers are warned before a glut.
-2. **Pre-harvest booking.** Superstores, wholesalers and processors book volume per grade at a fixed price. Farmers see these guaranteed offers in the app, so a glut cannot strand their crop, and no single buyer can.
-3. **Photo grading and the Freshness Clock (harvest day).** An image model splits each lot into grades A, B and C and flags marks, cracks, softness and ripeness, so distant buyers can trust quality they cannot see. A goes to superstores and exporters, B to wholesalers and restaurants, C to processors. From the same photo, the **Freshness Clock** reads the ripeness stage, combines it with the temperature and humidity forecast, and predicts how many days the lot stays sellable. Each lot is offered only to buyers who can collect it in time, and a lot that is running out of time gets a lower *rescue price* and an alert to nearby processors, so it is sold instead of thrown away. Shelf-life prediction from tomato photos has been shown in research ([Begum & Hazarika, CIGR Journal, 2025](https://cigrjournal.org/index.php/Ejounral/article/download/9541/4429/45041)); we use it to route and price produce.
-4. **Smart pooling (same day).** Small lots of the same grade at one collection point are pooled into truck-size loads for big buyers. Each farmer is paid by bKash for their own kilos.
+```mermaid
+flowchart TD
+    A["Farmer or agent registers a planting<br/>crop, land, expected harvest weeks"] --> B["Glut Radar<br/>district harvest vs what local markets absorb"]
+    B -->|glut coming| C["Farmer is warned 2-3 weeks ahead"]
+    D["Buyers book volume per grade<br/>at a fixed price"] --> E["Farmer accepts a booking"]
+    C --> E
+    E --> F["Harvest day: farmer or agent takes a photo"]
+    F --> G["Grader: A, B or C"]
+    G --> H["Freshness Clock: days the lot stays sellable"]
+    H --> I{"Enough days to<br/>reach the buyer?"}
+    I -->|yes| J["Pooled with other lots of the same grade<br/>into one truck for the booked buyer"]
+    I -->|"no, about 1 day left"| K["Rescue price,<br/>nearby processors alerted"]
+    J --> L["Agent weighs at the collection point"]
+    K --> L
+    L --> M["bKash pays each farmer for their own kilos"]
+```
 
-Farmers pay nothing. Buyers pay a 4% commission per order, and bulk buyers can take a premium plan.
+## The features in detail
+
+### 1. Glut Radar: a warning before the price crashes
+
+- **The problem it solves.** Everyone in a district harvests in the same weeks, and farmers learn the price only when they reach the haat.
+- **How it works.** Farmers and agents register each planting: crop, land and expected harvest weeks. AgroBridge adds these up per district and week and compares the total with what local markets usually absorb. A model trained on Department of Agricultural Marketing (DAM) price history and weather then forecasts the farm-gate price 1–4 weeks ahead.
+- **What the farmer sees.** A red warning on the home screen, and a chart of the coming weeks: red bars are glut weeks, with the forecast haat price under each week. In the mockup, Chandpur's tomato harvest is 980–1,180 t a week against about 600 t that local markets absorb, so the haat price is forecast to fall to Tk 4–5.
+- **What buyers see.** The same chart, so they know when supply will be plentiful and can book ahead.
+- **Screens:** [farmer](https://agrobridge-bd.vercel.app/#/farmer/plan), [buyer](https://agrobridge-bd.vercel.app/#/buyer/book)
+
+### 2. Pre-harvest booking: a buyer before the crop is picked
+
+- **The problem it solves.** In a glut there are too few buyers, and depending on a single buyer is risky: in Godagari in January 2025, one processor stopped buying and over 60% of the contract crop went unsold.
+- **How it works.** Superstores, wholesalers and processors book a volume per grade at a fixed price, for the weeks they choose. Farmers see these offers and accept with one tap. On harvest day, the agent checks that the grade matches.
+- **The rules.** The buyer pays only for kilos delivered at the booked grade. The farmer is never paid less than the booked price, even in a glut. AgroBridge charges the buyer its 4% fee.
+- **Example from the mockup.** City superstore: Grade A at Tk 16/kg. Dhaka wholesaler: Grade B at Tk 12. Food processor: Grade C at Tk 7. All three are well above the Tk 4–5 haat price forecast for the glut weeks.
+- **Screens:** [farmer offers](https://agrobridge-bd.vercel.app/#/farmer/plan), [buyer booking form](https://agrobridge-bd.vercel.app/#/buyer/book)
+
+### 3. Photo grading: trust in quality from far away
+
+- **The problem it solves.** A buyer in Dhaka cannot see a lot in Chandpur, so the crop passes through middlemen who check it.
+- **How it works.** An image model (MobileNetV2, fine-tuned on Bangladeshi tomato photos) splits each lot into grades A, B and C and flags marks, cracks, softness and ripeness. Every lot carries this quality report, and a buyer can ask for a refund if the lot does not match its grade.
+- **Grade routing.** A goes to superstores and exporters, B to wholesalers and restaurants, and C to sauce and pickle processors. Even soft tomatoes find a buyer.
+- **Example from the mockup.** A 500 kg lot: 55% A, 35% B, 10% C. The farmer earns about Tk 7,800 instead of Tk 2,500 at the haat.
+- **Other crops.** Until a crop has its own model, the village agent grades it by hand with a photo checklist. Those labelled photos become the training data for that crop's model.
+- **Screens:** [sell](https://agrobridge-bd.vercel.app/#/farmer/new), [result](https://agrobridge-bd.vercel.app/#/farmer/result), [lot report](https://agrobridge-bd.vercel.app/#/buyer/lot/1)
+
+### 4. Freshness Clock: every lot knows how long it will last
+
+- **The problem it solves.** Tomatoes rot fast in Bangladesh's heat. A soft lot sent on a long trip is lost on the way, and a lot nobody buys in time is thrown away.
+- **How it works.** From the same photo, the model reads the ripeness stage. It combines that with the temperature and humidity forecast for the next few days and predicts how many days the lot stays sellable. Shelf-life prediction from tomato photos has been shown in research ([Begum & Hazarika, CIGR Journal, 2025](https://cigrjournal.org/index.php/Ejounral/article/download/9541/4429/45041)). We use it to decide where each lot goes and at what price.
+- **Example from the mockup** (31°C, 85% humidity):
+
+  | Grade | Ripeness | Days fresh | Sent to |
+  |---|---|---|---|
+  | A | Light red | 5 | Dhaka superstore, about 5 hours away |
+  | B | Red | 3 | Dhaka wholesaler |
+  | C | Overripe | 1 | Nearby sauce factory, today |
+
+- **Rescue price.** When a lot is running out of time, its price drops a little and nearby processors are alerted. In the mockup, lot #3 falls from Tk 8 to Tk 6.5 a kilo. It sells today instead of rotting, and farmers still get more than the Tk 5 haat price.
+- **Screens:** [farmer result](https://agrobridge-bd.vercel.app/#/farmer/result), [rescue lot](https://agrobridge-bd.vercel.app/#/buyer/lot/3)
+
+### 5. Smart pooling: small farms, truck-size orders
+
+- **The problem it solves.** A smallholder brings 50–500 kg, but superstores and processors buy by the truck. Today, traders gather the crop and keep the margin.
+- **How it works.** At each collection point, the agent pools lots of the same crop and grade into one truck for a booked buyer. When the truck is weighed, each farmer is paid by bKash for their own kilos.
+- **Example from the mockup.** Lot #1 is 300 kg of Grade A from 4 farmers: 120, 90, 60 and 30 kg. At Tk 18/kg, they receive Tk 2,160, Tk 1,620, Tk 1,080 and Tk 540.
+- **Screens:** [agent's truck pool](https://agrobridge-bd.vercel.app/#/agent), [pooled lot split](https://agrobridge-bd.vercel.app/#/buyer/lot/1)
+
+### 6. Village agents: for farmers without a smartphone
+
+Each agent serves 30–50 farmers. Agents register plantings, take photos, grade crops that have no model yet, weigh at the collection point, build truck pools and pass on bKash payments. They earn 30% of AgroBridge's fee. Screen: [agent dashboard](https://agrobridge-bd.vercel.app/#/agent)
+
+## User flows
+
+**Farmer (Bangla app, or through an agent)**
+1. Register what was planted and when.
+2. Get a Glut Radar warning when a glut is coming.
+3. Accept a pre-harvest booking at a fixed price.
+4. On harvest day, take a photo and get the grade and Freshness Clock.
+5. Hand the crop to the agent at the collection point.
+6. Get paid by bKash for their own kilos.
+
+**Village agent**
+1. Register plantings for farmers without smartphones.
+2. Photograph and grade lots (by hand for crops with no model yet).
+3. Pool lots of the same grade into truck loads for booked buyers.
+4. Weigh, load the truck and confirm bKash payments.
+
+**Buyer (superstore, wholesaler, restaurant or processor)**
+1. Watch the Glut Radar for the districts they buy from.
+2. Book volume per grade at a fixed price before the harvest.
+3. Or buy graded lots on the day, sorted by price or by days of freshness left.
+4. Receive a pooled truck with a quality report, and track the delivery.
+
+## Business model
+
+- **Farmers pay nothing,** so they join easily.
+- **Buyers pay a 4% fee** on every order, whether booked ahead or bought on the day.
+- **Premium plan for bulk buyers:** Tk 2,000 a month for first pick of bookings and Glut Radar data.
+- **Village agents** earn 30% of the fee on their farmers' orders.
+- **Unit economics** (500 kg order at Tk 15/kg): fee Tk 300; agent Tk 90, technology Tk 15, support Tk 30; AgroBridge keeps Tk 165. With 50 premium buyers and fixed costs of Tk 1.5 lakh a month, we break even at about 11 orders a day.
 
 ## One platform, every crop
 
@@ -121,7 +229,7 @@ An LLM is used only for small helper tasks, such as writing a Glut Radar warning
 
 - **Primary: SDG 2.3**, doubling the incomes of small-scale food producers. Indicator 2.3.2: we measure the price per kg farmers get against the local market price, split by women and men.
 - **Supporting: SDG 2.c** (timely market information: glut warnings and price forecasts) and **SDG 12.3** (less food lost after harvest).
-- **Pilot targets** (Chandpur, Feb–Apr 2027): 300 farmers, Tk 5 → Tk 15 per kg, Tk 15 lakh extra farmer income, farm losses from 12.45% to 10%. These are goals, not results.
+- **Pilot targets** (Chandpur, Feb–Apr 2027): 300 farmers (20% women), Tk 5 → Tk 15 per kg, Tk 15 lakh extra farmer income, 150 t sold instead of wasted, 40% of volume booked before harvest, farm losses from 12.45% to 10%. These are goals, not results.
 
 ## AI and outside tools used
 
