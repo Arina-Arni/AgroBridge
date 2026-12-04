@@ -142,7 +142,43 @@
   var FLOOR = { A: 16, B: 12, C: 7 };
   var POOL_NAMES = ['Abdul Karim', 'Rahima Begum', 'Jashim Uddin', 'Salma Akter', 'Habibur Rahman', 'Nurjahan Bibi', 'Rafiqul Islam', 'Shahana Parvin', 'Kamrul Hasan'];
 
-  var state = { photo: null, qty: 500, when: 'today', crop: 'tomato', cropFilter: 'all', grade: 'all', place: 'all', sort: 'newest', lotQty: {}, booked: {}, bGrade: 'C', bKg: 5000, bPrice: 7, bWeeks: 3 };
+  var state = { photo: null, qty: 500, when: 'today', crop: 'tomato', cropFilter: 'all', grade: 'all', place: 'all', sort: 'newest', lotQty: {}, booked: {}, bGrade: 'C', bKg: 5000, bPrice: 7, bWeeks: 3, dx: 'brinjal', dxPhoto: null };
+
+  // Crop Doctor (ফসলের ডাক্তার). Sample data for "today" (5 April). The planting dates are the same ones
+  // farmers register for the Glut Radar. Advice is written from DAE and BARI recommendations: non-chemical
+  // steps first, then the active ingredient (never a brand), with the dose taken from the product label.
+  var CARE = [
+    { crop: 'tomato', planted: '১৫ ডিসেম্বর', day: 111, stage: 'ফল তোলার সময়', risk: 'low', todo: 'ফাটা আর পচা ফল আলাদা করুন। শেষ স্প্রের অপেক্ষার দিন পার না হলে ফল তুলবেন না।' },
+    { crop: 'brinjal', planted: '৫ ফেব্রুয়ারি', day: 59, stage: 'ফুল ও ফল আসছে', risk: 'high', todo: 'প্রতি সপ্তাহে নেতিয়ে পড়া ডগা আর ছিদ্র করা ফল কেটে মাটিতে পুঁতে ফেলুন। জমিতে ফেরোমন ফাঁদ রাখুন।' },
+    { crop: 'chilli', planted: '২০ ফেব্রুয়ারি', day: 44, stage: 'ফুল আসছে', risk: 'mid', todo: 'পাতা কোঁকড়ানো বা ডগা শুকিয়ে যেতে দেখলে ছবি তুলে রোগ চিনুন। জমিতে হলুদ আর নীল আঠালো ফাঁদ দিন।' }
+  ];
+  var DX_ORDER = ['brinjal', 'tomato', 'chilli'];
+  var DX = {
+    brinjal: {
+      short: 'নেতানো ডগা', photo: 'বেগুনের নেতিয়ে পড়া ডগার ছবি', name: 'ডগা ও ফল ছিদ্রকারী পোকা', en: 'Brinjal shoot and fruit borer', conf: 91,
+      signs: 'পোকার কীড়া কচি ডগার ভেতরে ঢুকে খায়, তাই ডগা নেতিয়ে পড়ে আর শুকিয়ে যায়। পরে ফলেও ছিদ্র করে। এটা বেগুনের সবচেয়ে ক্ষতিকর পোকা।',
+      noChem: ['প্রতি সপ্তাহে নেতিয়ে পড়া ডগা আর ছিদ্র করা ফল কেটে জমি থেকে দূরে মাটিতে পুঁতে ফেলুন', 'জমিতে সেক্স ফেরোমন ফাঁদ লাগান', 'পরের মৌসুমে বারি বিটি বেগুন জাত লাগাতে পারেন'],
+      chem: 'আক্রমণ বেশি হলে স্পিনোস্যাড বা এমামেক্টিন বেনজোয়েট উপাদানের কীটনাশক, প্যাকেটের লেবেলে লেখা মাত্রায়।'
+    },
+    tomato: {
+      short: 'পাতায় কালো দাগ', photo: 'টমেটোর পাতায় কালচে দাগের ছবি', name: 'নাবী ধসা (লেট ব্লাইট)', en: 'Late blight', conf: 87,
+      signs: 'পাতায় পানিভেজা কালচে-বাদামি দাগ, যা দ্রুত বড় হয়। ঠান্ডা, কুয়াশা আর মেঘলা আবহাওয়ায় কয়েক দিনেই পুরো জমিতে ছড়াতে পারে।',
+      noChem: ['আক্রান্ত পাতা আর গাছ তুলে জমি থেকে দূরে পুঁতে ফেলুন', 'কুয়াশার দিনে সেচ কমান, পাতা ভেজা রাখবেন না', 'গাছের মাঝে ফাঁক রাখুন যাতে বাতাস চলে'],
+      chem: 'ঝুঁকির আবহাওয়ায় আগেই ম্যানকোজেব উপাদানের ছত্রাকনাশক দিন। রোগ দেখা দিলে মেটালাক্সিল ও ম্যানকোজেব মিশ্রণের ছত্রাকনাশক, লেবেলের মাত্রায়।'
+    },
+    chilli: {
+      short: 'কোঁকড়ানো পাতা', photo: 'মরিচের কোঁকড়ানো পাতার ছবি', name: 'পাতা কোঁকড়ানো (থ্রিপস বা মাকড়)', en: 'Leaf curl from thrips or mites', conf: 74,
+      signs: 'পাতা ওপরে বা নিচে কুঁকড়ে ছোট আর মোটা হয়ে যায়, ফুল-ফল কমে। থ্রিপস, মাকড় বা সাদা মাছি এর কারণ; সাদা মাছি ভাইরাসও ছড়ায়।',
+      noChem: ['জমিতে হলুদ আর নীল আঠালো ফাঁদ দিন', 'খুব বেশি আক্রান্ত গাছ তুলে ফেলুন', 'জমির আগাছা পরিষ্কার রাখুন'],
+      chem: 'মাকড় হলে সালফার উপাদানের মাকড়নাশক, থ্রিপস হলে স্পিনোস্যাড উপাদানের কীটনাশক, লেবেলের মাত্রায়।'
+    }
+  };
+  var SPRAYS = [
+    { crop: 'tomato', what: 'ম্যানকোজেব (ছত্রাকনাশক)', date: '২২ মার্চ', wait: 7, left: 0 },
+    { crop: 'brinjal', what: 'স্পিনোস্যাড (কীটনাশক)', date: '৩ এপ্রিল', wait: 3, left: 1, from: '৬ এপ্রিল' }
+  ];
+  // What a buyer sees in the quality report: the last spray before harvest
+  var SPRAY_REC = { tomato: ['22 Mar', 'mancozeb, a fungicide'], brinjal: ['30 Mar', 'spinosad, an insecticide'], chilli: ['28 Mar', 'sulphur, a miticide'] };
 
   // ---------- icons and pictures ----------
   var STROKE = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
@@ -155,7 +191,9 @@
     back: '<svg viewBox="0 0 24 24" width="18" height="18" ' + STROKE + '><path d="M15 18l-6-6 6-6"/></svg>',
     radar: '<svg viewBox="0 0 24 24" ' + STROKE + '><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.5-6.5"/></svg>',
     truck: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>',
-    cal: '<svg viewBox="0 0 24 24" ' + STROKE + '><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+    cal: '<svg viewBox="0 0 24 24" ' + STROKE + '><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M5 20c-1-9 5-15 15-15 0 9-5 15-14 15"/><path d="M5 20l9-9"/><path d="M14 16h4M16 14v4"/></svg>',
+    storm: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M7 16a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 9 3.5 3.5 0 0 1 18 16"/><path d="M13 12l-3 5h4l-2 4"/></svg>'
   };
 
   function star(cx, cy, R, r) {
@@ -326,7 +364,7 @@
   function phone(o) {
     var tabs = o.role === 'agent'
       ? [['#/agent', 'ড্যাশবোর্ড', 'home'], ['#/farmer/new', 'ছবি তুলুন', 'camera'], ['#/farmer/orders', 'অর্ডার', 'list']]
-      : [['#/farmer', 'হোম', 'home'], ['#/farmer/plan', 'আগাম', 'radar'], ['#/farmer/new', 'বিক্রি', 'camera'], ['#/farmer/orders', 'অর্ডার', 'list']];
+      : [['#/farmer', 'হোম', 'home'], ['#/farmer/care', 'যত্ন', 'leaf'], ['#/farmer/plan', 'আগাম', 'radar'], ['#/farmer/new', 'বিক্রি', 'camera'], ['#/farmer/orders', 'অর্ডার', 'list']];
     var tabHtml = tabs.map(function (t) {
       return '<a href="' + t[0] + '" class="' + (o.tab === t[0] ? 'on' : '') + '">' + ICON[t[2]] + t[1] + '</a>';
     }).join('');
@@ -350,7 +388,7 @@
       '<p class="eyebrow">Agriculture · Fresh produce · SDG 2.3 · Pilot: Chandpur</p>' +
       '<h1>Sell before the <em>price crashes</em>.</h1>' +
       '<p class="bn-line">দাম পড়ার আগেই বিক্রি করুন।</p>' +
-      '<p class="lede">When a harvest floods the market, farm prices collapse: in April 2025, Chandpur tomato farmers got Tk 3–5 a kilo. AgroBridge warns farmers weeks before a glut, lines up buyers before the harvest, grades every lot from a photo, and pools small farms into truck-size loads. We start with tomatoes in Chandpur and add crops season by season.</p>' +
+      '<p class="lede">When a harvest floods the market, farm prices collapse: in April 2025, Chandpur tomato farmers got Tk 3–5 a kilo. AgroBridge warns farmers weeks before a glut, lines up buyers before the harvest, grades every lot from a photo, and pools small farms into truck-size loads. All season, a Crop Doctor tells farmers which pest or disease to watch for and how to treat it safely. We start with tomatoes in Chandpur and add crops season by season.</p>' +
       '<div class="hero-cta"><a class="btn" href="#/farmer/plan">See the Glut Radar</a><a class="btn ghost" href="#/buyer/book">Book as a buyer</a></div>' +
       '</div>' +
       '<aside class="gap-card" aria-label="The price gap">' +
@@ -361,7 +399,8 @@
       '<p class="small muted mt-10">Sources: <a href="' + SRC.unb + '" target="_blank" rel="noopener">UNB, 2 Apr 2025</a> · <a href="' + SRC.bdnews + '" target="_blank" rel="noopener">bdnews24, 24 Jan 2026</a></p>' +
       '</aside></section>' +
 
-      '<section class="section"><h2>Four tools against the harvest crash</h2><div class="tools">' +
+      '<section class="section"><h2>Five tools, from planting to payment</h2><div class="tools">' +
+      '<a class="card tool" href="#/farmer/care"><span class="when">All season</span><span class="tool-ico">' + ICON.leaf + '</span><h3>Crop Doctor</h3><p class="muted">Planting dates drive pest and disease reminders for each crop stage. A photo of a sick plant names the problem and a vetted treatment, and the app counts the waiting days after each spray.</p><span class="go">See it →</span></a>' +
       '<a class="card tool" href="#/farmer/plan"><span class="when">2–3 weeks before harvest</span><span class="tool-ico">' + ICON.radar + '</span><h3>Glut Radar</h3><p class="muted">Farmers and agents register what they planted and when. We forecast each district\'s weekly harvest against what local markets can absorb, and warn before a glut.</p><span class="go">See it →</span></a>' +
       '<a class="card tool" href="#/buyer/book"><span class="when">Before harvest</span><span class="tool-ico">' + ICON.cal + '</span><h3>Pre-harvest booking</h3><p class="muted">Superstores, wholesalers and processors book volume per grade at a fixed price. Farmers see guaranteed offers, so a glut cannot strand their crop.</p><span class="go">Book as a buyer →</span></a>' +
       '<a class="card tool" href="#/farmer/new"><span class="when">Harvest day</span><span class="tool-ico">' + ICON.camera + '</span><h3>Photo grading + Freshness Clock</h3><p class="muted">An image model splits each lot into A, B and C and predicts how many days it stays fresh, so every lot goes to a buyer it can reach in time.</p><span class="go">Try it →</span></a>' +
@@ -379,7 +418,7 @@
       cropCalendar() +
 
       '<section class="section"><h2>Three people, one bridge</h2><div class="roles">' +
-      '<a class="card role" href="#/farmer"><span class="pill">কৃষক · Farmer</span><h3>Warnings, bookings and a fair price</h3><p class="muted">A Bangla app: glut warnings, guaranteed offers from buyers, and a photo grade. Farmers pay no fees.</p><span class="go">Open the farmer app →</span></a>' +
+      '<a class="card role" href="#/farmer"><span class="pill">কৃষক · Farmer</span><h3>Crop care, warnings and a fair price</h3><p class="muted">A Bangla app: pest and disease advice, glut warnings, guaranteed offers from buyers, and a photo grade. Farmers pay no fees.</p><span class="go">Open the farmer app →</span></a>' +
       '<a class="card role" href="#/agent"><span class="pill sun">এজেন্ট · Agent</span><h3>A village agent for farmers without smartphones</h3><p class="muted">Lists crops for 30–50 farmers, pools their lots into truck loads, and earns 30% of our commission.</p><span class="go">Open the agent view →</span></a>' +
       '<a class="card role" href="#/buyer"><span class="pill tomato">Buyer</span><h3>Graded supply, booked ahead</h3><p class="muted">Book volume before the harvest, or buy pooled lots that come with a quality report.</p><span class="go">Open the marketplace →</span></a>' +
       '</div></section></div>';
@@ -434,7 +473,7 @@
     }).join('');
     var body =
       '<a class="alert danger" href="#/farmer/plan">' + ICON.radar + '<div><strong>Glut Radar: আগামী ৩ সপ্তাহ দাম পড়ার ঝুঁকি</strong>চাঁদপুরে টমেটোর জোগান বাজারের চাহিদার প্রায় দ্বিগুণ। হাটে না বেচে আগাম বুকিং নিন →<span class="en">Glut warning: harvest far above what local markets absorb</span></div></a>' +
-      '<div class="alert">' + ICON.fog + '<div><strong>ঘন কুয়াশা, আর্দ্রতা ৯০%</strong>আগামী ৩ দিন টমেটোতে নাবি ধসা রোগের ঝুঁকি বেশি। পাকা টমেটো ২ দিনের মধ্যে তুলে বিক্রি করুন।<span class="en">Weather alert: fog and high humidity raise late blight risk</span></div></div>' +
+      '<a class="alert" href="#/farmer/care">' + ICON.storm + '<div><strong>কালবৈশাখীর সম্ভাবনা, আর্দ্রতা ৮৫%</strong>আগামী ২ দিন ঝড়-বৃষ্টি হতে পারে, পাকা টমেটো আগেই তুলুন। গরম-আর্দ্র আবহাওয়ায় বেগুনে ছিদ্রকারী পোকার ঝুঁকি বেশি: ফসলের ডাক্তার দেখুন →<span class="en">Weather alert: storms likely and pest risk up. Opens the Crop Doctor</span></div></a>' +
       '<div class="price-card"><div class="row between"><strong>আজকের দাম</strong><span class="pill">টমেটোতে প্রায় ৩ গুণ</span></div><span class="en">Today\'s prices for your crops, taka per kg</span>' +
       '<div class="cp-head"><span>ফসল</span><span>স্থানীয় হাট</span><span>AgroBridge</span></div>' +
       MY_PRICES.map(function (p) {
@@ -478,6 +517,51 @@
       body: body, tab: '#/farmer/plan',
       noteTitle: 'Glut Radar and pre-harvest booking',
       note: 'Farmers and agents register each planting: crop, land and expected harvest weeks. We add these up per district and compare them with what local markets usually absorb, using past prices from the Department of Agricultural Marketing. When a glut is coming, farmers are warned weeks ahead and see buyers who have already booked volume at a guaranteed price. Red bars are glut weeks.'
+    });
+  }
+
+  function farmerCare() {
+    var crops = CARE.map(function (c) {
+      var lvl = { high: ['tomato', 'ঝুঁকি বেশি'], mid: ['sun', 'নজর রাখুন'], low: ['', 'ঝুঁকি কম'] }[c.risk];
+      return '<div class="care-crop"><div class="row between"><span class="cp-name">' + cropIcon(c.crop) + CROPS[c.crop].bn + '</span><span class="pill ' + lvl[0] + '">' + lvl[1] + '</span></div>' +
+        '<div class="small muted">লাগানো ' + c.planted + ' · ' + bn(c.day) + ' দিন · ' + c.stage + '</div>' +
+        '<p class="small care-todo">' + c.todo + '</p></div>';
+    }).join('');
+    var d = DX[state.dx];
+    var tabs = DX_ORDER.map(function (k) {
+      return '<button type="button" class="chip' + (state.dx === k ? ' on' : '') + '" data-dx="' + k + '" aria-pressed="' + (state.dx === k) + '">' + cropIcon(k) + DX[k].short + '</button>';
+    }).join('');
+    var pic = state.dxPhoto ? '<img src="' + state.dxPhoto + '" alt="Your photo of the sick plant">' : ICON.leaf;
+    var unsure = d.conf < 80;
+    var sprays = SPRAYS.map(function (s) {
+      return '<div class="spray-row"><div><span class="cp-name">' + cropIcon(s.crop) + CROPS[s.crop].bn + ' · ' + s.what + '</span>' +
+        '<div class="small muted">স্প্রে ' + s.date + ' · লেবেলে অপেক্ষা ' + bn(s.wait) + ' দিন</div></div>' +
+        '<span class="status ' + (s.left ? 'move' : 'paid') + '">' + (s.left ? s.from + ' থেকে' : 'তোলা যাবে ✓') + '</span></div>';
+    }).join('');
+    var body =
+      '<div class="alert">' + ICON.storm + '<div><strong>আবহাওয়া ঝুঁকি · আগামী ৩ দিন</strong>' + bn(FRESH.temp) + '°সে, আর্দ্রতা ' + bn(FRESH.hum) + '%, কালবৈশাখীর সম্ভাবনা। এই গরম-আর্দ্র আবহাওয়ায় বেগুনে ডগা ও ফল ছিদ্রকারী পোকা আর মরিচে আগা মরা রোগ বাড়ে।<span class="en">Pest and disease risk from the 3-day weather forecast</span></div></div>' +
+      '<div class="price-card"><div class="row between"><strong>এই সপ্তাহে যা করবেন</strong><span class="pill">আপনার ৩টা ফসল</span></div><span class="en">This week\'s care steps, from each crop\'s planting date</span>' + crops + '</div>' +
+      '<div class="price-card stack dx" id="dx"><div><div class="row between"><strong>ছবি দেখে রোগ চেনা</strong><span class="sample-tag">নমুনা</span></div><span class="en">Photo diagnosis: tap a sample, or take a photo</span></div>' +
+      '<div class="chips">' + tabs + '</div>' +
+      '<div class="dx-head"><div class="dx-pic">' + pic + '</div><div><div class="small muted">' + (state.dxPhoto ? 'আপনার ছবি (নমুনা ফলাফল)' : d.photo) + '</div><div class="dx-name">' + d.name + '</div><span class="en">' + d.en + '</span>' +
+      '<span class="pill ' + (unsure ? 'sun' : '') + '">AI নিশ্চয়তা ' + bn(d.conf) + '%</span></div></div>' +
+      '<p class="small">' + d.signs + '</p>' +
+      '<div class="dx-step good"><strong>১. আগে ওষুধ ছাড়া</strong><ul>' + d.noChem.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="dx-step"><strong>২. বেশি হলে ওষুধ</strong><p class="small">' + d.chem + '</p></div>' +
+      '<div class="dx-step warn"><strong>৩. সাবধানে</strong><p class="small">মাস্ক আর গ্লাভস পরে স্প্রে করুন, শিশুদের দূরে রাখুন, খালি প্যাকেট পুকুরে ফেলবেন না। লেবেলে লেখা অপেক্ষার দিন পার না হলে ফসল তুলবেন না।</p></div>' +
+      (unsure ? '<div class="info"><strong>AI পুরোপুরি নিশ্চিত না</strong>ছবিটা আপনার এজেন্ট আর উপসহকারী কৃষি কর্মকর্তার কাছে পাঠানো হয়েছে। তাঁরা মিলিয়ে উত্তর দেবেন।<span class="en">Low confidence: the photo goes to the agent and the agriculture officer</span></div>' : '') +
+      '<label class="btn block" for="dxphoto">' + ICON.camera.replace('<svg', '<svg width="22" height="22"') + 'অসুস্থ গাছের ছবি তুলুন</label>' +
+      '<input id="dxphoto" type="file" accept="image/*" capture="environment" hidden>' +
+      '<button type="button" class="btn ghost block" id="ask-officer">কৃষি কর্মকর্তাকে প্রশ্ন করুন</button></div>' +
+      '<div class="price-card"><div class="row between"><strong>স্প্রে খাতা</strong><span class="pill">নিরাপদ ফসল</span></div><span class="en">Spray log: waiting days before harvest</span>' + sprays +
+      '<p class="small muted mt-10">অপেক্ষার দিন পার না হলে সেই ফসল AgroBridge-এ বিক্রির জন্য দেওয়া যায় না। ক্রেতা মানের রিপোর্টে শেষ স্প্রের তারিখ দেখেন।</p>' +
+      '<button type="button" class="btn ghost block mt-10" id="add-spray">নতুন স্প্রে লিখুন</button></div>' +
+      '<p class="small muted">সব পরামর্শ কৃষি সম্প্রসারণ অধিদপ্তর আর বারি-র সুপারিশ থেকে নেওয়া। AI নিজে থেকে ওষুধ বানিয়ে বলে না। ব্র্যান্ড নয়, উপাদানের নাম দেখানো হয়; মাত্রা প্যাকেটের লেবেল অনুযায়ী। <span class="sample-tag">নমুনা ডেটা</span></p>';
+    return phone({
+      head: head('ফসলের ডাক্তার', 'Crop Doctor: care calendar, photo diagnosis, spray log', '#/farmer'),
+      body: body, tab: '#/farmer/care',
+      noteTitle: 'Crop Doctor (ফসলের ডাক্তার)',
+      note: 'Many farmers forget which pest comes at which stage, and ask a better-read neighbour what to spray. The planting dates they register for the Glut Radar now also drive a care calendar: each week the app says what to watch for, and the weather forecast raises pest and disease alerts. A photo of a sick plant is matched to a disease or pest by an image model trained on labelled leaf photos, starting with public sets such as PlantVillage plus photos our agents label. The advice comes only from a vetted table of Department of Agricultural Extension and BARI recommendations: non-chemical steps first, then the active ingredient, with the dose from the product label. When the model is unsure, the photo goes to the village agent and the agriculture officer. The spray log counts the waiting days after each spray, and a lot cannot be listed until they pass, so buyers know it is safe to eat.'
     });
   }
 
@@ -698,6 +782,7 @@
       '<div class="fresh-box' + (l.days <= 1 ? ' low' : '') + '"><div class="row between"><strong>Freshness Clock</strong><span class="num"><b>' + l.days + '</b> day' + (l.days > 1 ? 's' : '') + ' left</span></div>' + freshBar(l.days) +
       '<p class="small">' + (agent ? 'Estimated from the harvest time and' : 'Predicted from the ripeness stage in the photos and') + ' the ' + FRESH.temp + '°C, ' + FRESH.hum + '% humidity forecast for the next 3 days. ' +
       (l.days >= 3 ? 'Safe for a Dhaka delivery, about 5 hours away.' : 'Best for buyers who can collect within hours.') + '</p></div>' +
+      (SPRAY_REC[l.crop] ? '<div class="spray-ok">' + ICON.check + '<div><strong>Spray record</strong><p class="small">Last spray ' + SPRAY_REC[l.crop][0] + ' (' + SPRAY_REC[l.crop][1] + '). Harvested only after the waiting period on its label, as logged in the farmer\'s Crop Doctor.</p></div></div>' : '') +
       '</section>' +
       '<section class="card order-box stack" aria-label="Order">' +
       '<div><div class="price num" style="font-family:var(--display);font-size:30px;font-weight:700">' + tk(priceOf(l)) + (l.rescue ? ' <s class="was" style="font-size:18px">' + tk(l.price) + '</s>' : '') + ' <small class="muted" style="font-size:15px">/kg</small></div><div class="muted">' + fmt(l.kg) + ' kg available</div></div>' +
@@ -906,6 +991,35 @@
         });
       });
     }
+    if (a === 'farmer' && b === 'care') {
+      $all('[data-dx]').forEach(function (btn) {
+        btn.addEventListener('click', function () { state.dx = btn.getAttribute('data-dx'); render(false); });
+      });
+      $('#dxphoto').addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (state.dxPhoto) URL.revokeObjectURL(state.dxPhoto);
+        state.dxPhoto = URL.createObjectURL(f);
+        var overlay = document.createElement('div');
+        overlay.className = 'analyzing';
+        overlay.setAttribute('role', 'alertdialog');
+        overlay.setAttribute('aria-label', 'Checking the photo');
+        overlay.innerHTML = '<div class="box"><div class="spinner"></div><strong>AI ছবি দেখছে…</strong><p class="small muted">পাতা, ডগা আর দাগ মিলিয়ে রোগ খোঁজা হচ্ছে</p></div>';
+        document.body.appendChild(overlay);
+        setTimeout(function () {
+          overlay.remove();
+          render(false);
+          var card = $('#dx');
+          if (card) card.scrollIntoView({ block: 'start' });
+        }, 1400);
+      });
+      $('#ask-officer').addEventListener('click', function (e) {
+        e.currentTarget.disabled = true;
+        e.currentTarget.textContent = 'প্রশ্ন পাঠানো হয়েছে';
+        toast('উপসহকারী কৃষি কর্মকর্তা আজই উত্তর দেবেন (নমুনা)');
+      });
+      $('#add-spray').addEventListener('click', function () { toast('প্যাকেটের ছবি তুললে উপাদান আর অপেক্ষার দিন নিজেই লেখা হবে (নমুনা)'); });
+    }
     if (a === 'buyer' && b === 'book') {
       var paint = function () {
         var t = bookingTotals();
@@ -972,6 +1086,7 @@
     if (!a) html = home();
     else if (a === 'farmer' && !b) html = farmerHome();
     else if (a === 'farmer' && b === 'plan') html = farmerPlan();
+    else if (a === 'farmer' && b === 'care') html = farmerCare();
     else if (a === 'farmer' && b === 'new') html = farmerNew();
     else if (a === 'farmer' && b === 'result') html = farmerResult();
     else if (a === 'farmer' && b === 'orders') html = farmerOrders();

@@ -51,11 +51,14 @@
   <text x="380" y="346" font-size="13" fill="#17231b">MobileNetV2: grade A/B/C, defects, ripeness</text>
   <text x="380" y="364" font-size="13" fill="#17231b">Freshness Clock: days left, from ripeness</text>
   <text x="380" y="380" font-size="13" fill="#17231b">and the temperature and humidity forecast</text>
-  <text x="310" y="412" font-size="14" font-weight="700" fill="#17231b">/radar</text>
-  <text x="380" y="412" font-size="13" fill="#17231b">Glut Radar: weekly harvest and price, 1–4 weeks</text>
-  <text x="380" y="430" font-size="13" fill="#17231b">gradient boosting on DAM prices, weather, plantings</text>
-  <text x="310" y="462" font-size="14" font-weight="700" fill="#17231b">/weather</text>
-  <text x="380" y="462" font-size="13" fill="#17231b">Open-Meteo forecast + disease-risk rules</text>
+  <text x="310" y="402" font-size="14" font-weight="700" fill="#17231b">/radar</text>
+  <text x="380" y="402" font-size="13" fill="#17231b">Glut Radar: weekly harvest and price, 1–4 weeks</text>
+  <text x="380" y="418" font-size="13" fill="#17231b">gradient boosting on DAM prices, weather, plantings</text>
+  <text x="310" y="444" font-size="14" font-weight="700" fill="#17231b">/diagnose</text>
+  <text x="384" y="444" font-size="13" fill="#17231b">Crop Doctor: disease or pest from a plant photo,</text>
+  <text x="384" y="460" font-size="13" fill="#17231b">advice only from the DAE/BARI table</text>
+  <text x="310" y="480" font-size="14" font-weight="700" fill="#17231b">/weather</text>
+  <text x="384" y="480" font-size="13" fill="#17231b">Open-Meteo forecast + pest and disease-risk rules</text>
 
   <!-- outside services -->
   <rect x="790" y="300" width="140" height="66" rx="12" fill="#f8faf6" stroke="#5b6a5f"/>
@@ -76,6 +79,6 @@
   <path d="M740 232 Q770 290 788 330" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
   <path d="M740 226 Q780 330 788 418" stroke="#5b6a5f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
 
-  <text x="32" y="522" font-size="13" fill="#5b6a5f">Flow: plantings → /radar warns of a glut → buyers book ahead → photo → /grade and Freshness Clock</text>
+  <text x="32" y="522" font-size="13" fill="#5b6a5f">Flow: plantings → Crop Doctor all season, /radar warns of a glut → buyers book ahead → photo → /grade and Freshness Clock</text>
   <text x="32" y="542" font-size="13" fill="#5b6a5f">→ lots pooled by grade → agent weighs → bKash pays each farmer for their kilos.</text>
 </svg>
